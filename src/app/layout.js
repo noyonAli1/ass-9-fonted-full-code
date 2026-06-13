@@ -33,8 +33,8 @@ export default function RootLayout({ children }) {
         <Footer></Footer>
 
           <ToastContainer
-          position="top-center"
-          autoClose={3000}
+          position="top-right"
+          autoClose={1000}
           theme="dark"
         />
         </body>

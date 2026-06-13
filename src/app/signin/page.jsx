@@ -1,17 +1,35 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { FaEye, FaGoogle } from "react-icons/fa";
-
+import { toast } from "react-toastify";
 const LoginPage = () => {
 
-    const  onSubmit = (e) => {
+    const onSubmit = async (e) => {
         e.preventDefault();
         const formData = new FormData(e.target);
         const user = Object.fromEntries(formData.entries());
         console.log(user);
-        
+        const { data, error } = await authClient.signIn.email({
+            email: user.email,
+            password: user.password
+        });
+        console.log(data, error);
+        toast.success("Login successful!");
+        if (data) {
+            redirect("/");
+        }
     };
+    const handelGoogleSingin = async () => {
+        await authClient.signIn.social({
+            provider: "google"
+        });
+    };
+
+
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 flex items-center justify-center p-4">
             <div className="w-full max-w-md">
@@ -31,7 +49,7 @@ const LoginPage = () => {
                     </div>
 
                     {/* Form */}
-                    <form  onSubmit={onSubmit} className="space-y-5">
+                    <form onSubmit={onSubmit} className="space-y-5">
 
                         {/* Email */}
                         <div>
@@ -39,10 +57,10 @@ const LoginPage = () => {
                                 Email
                             </label>
                             <input
-                            name="email"
+                                name="email"
                                 type="email"
                                 placeholder="Enter your email"
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                className="text-black w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
                                 required
                             />
                         </div>
@@ -64,10 +82,10 @@ const LoginPage = () => {
 
                             <div className="relative">
                                 <input
-                                name="password"
+                                    name="password"
                                     type="password"
                                     placeholder="Enter your password"
-                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                    className="text-black w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
                                     required
                                 />
 
@@ -82,7 +100,7 @@ const LoginPage = () => {
 
                         {/* Login Button */}
                         <button
-                   
+
                             type="submit"
                             className="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold py-3 rounded-lg hover:from-purple-700 hover:to-purple-800 transition transform hover:scale-105"
                         >
@@ -98,7 +116,7 @@ const LoginPage = () => {
                     </div>
 
                     {/* Google Login */}
-                    <button
+                    <button onClick={handelGoogleSingin}
                         type="button"
                         className="w-full flex items-center justify-center gap-3 bg-white border-2 border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition"
                     >

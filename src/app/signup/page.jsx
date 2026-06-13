@@ -1,16 +1,35 @@
 "use client";
+import { authClient } from "@/lib/auth-client";
 
 import Link from "next/link";
-import {  FaGoogle } from "react-icons/fa";
-
+import { redirect } from "next/navigation";
+import { FaGoogle } from "react-icons/fa";
+import { toast } from "react-toastify";
 const SignUpPage = () => {
-     const  onSubmit = (e) => {
+    const onSubmit = async (e) => {
         e.preventDefault();
         const formData = new FormData(e.target);
         const user = Object.fromEntries(formData.entries());
         console.log(user);
-        
+        const { data, error } = await authClient.signUp.email({
+            email: user.email,
+            password: user.password,
+            name: user.name,
+            image: user.image
+        });
+        console.log(data, error);
+        toast.success("Account created successfully!");
+        if (data) {
+            redirect("/");
+        }
+
     }
+
+    const handelGoogleSingin = async () => {
+        await authClient.signIn.social({
+            provider: "google"
+        });
+    };
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-blue-50 p-4">
@@ -28,7 +47,7 @@ const SignUpPage = () => {
                     </div>
 
                     {/* Form */}
-                    <form  onSubmit={onSubmit} className="space-y-4">
+                    <form onSubmit={onSubmit} className="space-y-4">
 
                         <div>
                             <label className="block text-gray-700 font-medium text-sm mb-2">
@@ -38,7 +57,7 @@ const SignUpPage = () => {
                                 name="name"
                                 type="text"
                                 placeholder="Enter your name"
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                className="text-black w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
                                 required
                             />
                         </div>
@@ -48,10 +67,10 @@ const SignUpPage = () => {
                                 Image URL
                             </label>
                             <input
-                                name="photo"
+                                name="image"
                                 type="url"
                                 placeholder="Enter image URL"
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                className="text-black w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
                                 required
                             />
                         </div>
@@ -64,7 +83,7 @@ const SignUpPage = () => {
                                 name="email"
                                 type="email"
                                 placeholder="Enter your email"
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                className="text-black w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
                                 required
                             />
                         </div>
@@ -76,8 +95,8 @@ const SignUpPage = () => {
                             <input
                                 name="password"
                                 type="password"
-                                placeholder="Password"
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+                                placeholder="Enter your password"
+                                className="text-black w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
                             />
                             <button
                                 type="button"
@@ -105,7 +124,7 @@ const SignUpPage = () => {
                     </div>
 
                     {/* Google */}
-                    <button className="w-full flex items-center justify-center gap-3 border border-gray-300 py-3 rounded-lg">
+                    <button onClick={handelGoogleSingin} className="w-full flex items-center justify-center gap-3 border border-gray-300 py-3 rounded-lg">
                         <FaGoogle className="text-red-500" />
                         Continue with Google
                     </button>
