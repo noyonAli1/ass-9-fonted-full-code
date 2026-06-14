@@ -3,13 +3,13 @@ import DeletePage from "@/components/Delete";
 import EditPage from "../../components/Edit";
 
 import React, { useEffect, useState } from "react";
-import { FaTrash } from "react-icons/fa";
+
 
 const BookPage = () => {
   const [data, setData] = useState([]);
-
   useEffect(() => {
     const fetchData = async () => {
+      
       const response = await fetch(
         "http://localhost:5000/newbook"
       );

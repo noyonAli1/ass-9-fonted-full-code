@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import React from "react";
 import { toast } from "react-toastify";
 
@@ -13,10 +14,18 @@ const Page = () => {
 
     console.log("Submitted Tutor Data:", tutorData);
 
+
+const  {data:tokenData} = await authClient.token()
+ console.log(tokenData);
+ 
+
+
+
     const res = await fetch('http://localhost:5000/allbook', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        authorization: `Bearer ${tokenData?.token}`
       },
       body: JSON.stringify(tutorData)
     });

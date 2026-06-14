@@ -1,18 +1,20 @@
 
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { TrashBin } from "@gravity-ui/icons";
 import { AlertDialog, Button } from "@heroui/react";
 import { FaTrash } from "react-icons/fa";
 import { toast } from "react-toastify";
 const DeletePage = ({ item }) => {
     const handelDelete = async (e) => {
-
+const  {data:tokenData} = await authClient.token() 
         const res = await fetch(`http://localhost:5000/newbook/${item._id}`,
             {
                 method: "DELETE",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                     authorization: `Bearer ${tokenData?.token}`
                 }
             });
         const data = await res.json();

@@ -10,6 +10,7 @@ import {
     TextArea,
     TextField,
 } from "@heroui/react";
+import { authClient } from "@/lib/auth-client";
 
 const EditPage = ({ item }) => {
 
@@ -18,7 +19,7 @@ const EditPage = ({ item }) => {
         const formData = new FormData(e.target);
         const updatedTutor = Object.fromEntries(formData.entries());
         console.log("Updated Tutor Data:", updatedTutor);
-
+   const  {data:tokenData} = await authClient.token()
 
         const res = await fetch(
             `http://localhost:5000/newbook/${item._id}`,
@@ -26,6 +27,7 @@ const EditPage = ({ item }) => {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",
+                     authorization: `Bearer ${tokenData?.token}`
                 },
                 body: JSON.stringify(updatedTutor),
             }
