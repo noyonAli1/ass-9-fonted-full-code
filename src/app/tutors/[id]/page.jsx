@@ -2,10 +2,22 @@
 import React from 'react';
 import Link from "next/link";
 import BookingSec from '@/components/BookingSec';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
+
 const page = async ({ params }) => {
     const pagepro = await params;
+    const {token} = await auth.api.getToken({
+        headers: await headers()
+    })
+    console.log(token);
+    
     const { id } = pagepro;
-    const res = await fetch(`http://localhost:5000/allbook/${id}`);
+    const res = await fetch(`http://localhost:5000/allbook/${id}`,{
+        headers:{
+            authorization: `Bearer ${token}`
+        }
+    });
     const tutor = await res.json();
        
       
