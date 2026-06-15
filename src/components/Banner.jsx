@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 const slides = [
     {
@@ -129,11 +130,11 @@ const Banner = () => {
                     {/* Buttons */}
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
 
-                        <button className="px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-semibold shadow-2xl hover:scale-105 transition-all duration-300">
+                        <Link href={'/tutors'} className="px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-semibold shadow-2xl hover:scale-105 transition-all duration-300">
 
                             Explore Tutors
 
-                        </button>
+                        </Link>
 
                         <button className="px-8 py-4 rounded-2xl border border-white/40 bg-white/10 backdrop-blur-md text-white font-semibold hover:bg-white hover:text-black transition-all duration-300">
 
