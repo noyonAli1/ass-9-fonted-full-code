@@ -8,7 +8,7 @@ const BookPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       const response = await fetch(
-        "http://localhost:5000/newbook"
+        "https://backend-jet-ten-19.vercel.app/newbook"
       );
 
       const result = await response.json();

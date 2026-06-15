@@ -22,7 +22,7 @@ const EditPage = ({ item }) => {
    const  {data:tokenData} = await authClient.token()
 
         const res = await fetch(
-            `http://localhost:5000/newbook/${item._id}`,
+            `https://backend-jet-ten-19.vercel.app/newbook/${item._id}`,
             {
                 method: "PATCH",
                 headers: {

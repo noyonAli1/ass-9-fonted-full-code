@@ -132,6 +132,7 @@ const Navbar = () => {
                                                 src={user.image}
                                                 className="w-full h-full object-cover"
                                                 alt="profile"
+                                                referrerPolicy="no-reffer"
                                             />
                                         ) : (
                                             getInitial(user?.name)

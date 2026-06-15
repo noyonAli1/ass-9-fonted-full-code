@@ -10,10 +10,11 @@ const page = async ({ params }) => {
     const {token} = await auth.api.getToken({
         headers: await headers()
     })
+   
     console.log(token);
     
     const { id } = pagepro;
-    const res = await fetch(`http://localhost:5000/allbook/${id}`,{
+    const res = await fetch(`https://backend-jet-ten-19.vercel.app/allbook/${id}`,{
         headers:{
             authorization: `Bearer ${token}`
         }

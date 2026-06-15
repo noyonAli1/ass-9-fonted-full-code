@@ -26,7 +26,7 @@ const BookButton = ({ tutor }) => {
         console.log("Booking Data:", bookingData);
 
         const res = await fetch(
-            "http://localhost:5000/newbook",
+            "https://backend-jet-ten-19.vercel.app/newbook",
             {
                 method: "POST",
                 headers: {

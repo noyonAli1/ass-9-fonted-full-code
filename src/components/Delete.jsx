@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 const DeletePage = ({ item }) => {
     const handelDelete = async (e) => {
 const  {data:tokenData} = await authClient.token() 
-        const res = await fetch(`http://localhost:5000/newbook/${item._id}`,
+        const res = await fetch(`https://backend-jet-ten-19.vercel.app/newbook/${item._id}`,
             {
                 method: "DELETE",
                 headers: {
