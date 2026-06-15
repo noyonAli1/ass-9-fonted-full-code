@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MediQueue
 
-## Getting Started
+## Overview
 
-First, run the development server:
+MediQueue is a tutor booking web application designed for students. It allows users to find, explore, and book tutoring sessions for specific subjects and time slots based on their academic needs. The platform provides a smooth and user-friendly experience for discovering available tutors, managing bookings, and listing teaching spaces.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Homepage
+- Attractive hero banner section.
+- Displays the latest 6 available tutors.
+- Quick access to tutor details and booking options.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### All Tutors
+- Browse all available tutors.
+- Search tutors by name.
+- Filter tutors based on date ranges.
+- Responsive tutor listing layout.
 
-## Learn More
+### Tutor Details
+- View complete information about a selected tutor.
+- Tutor images, subject category, pricing, availability, and other details.
+- Book a tutor for a specific date and time slot.
 
-To learn more about Next.js, take a look at the following resources:
+### My Booked Sessions
+- Displays all sessions booked by the logged-in user.
+- Easy booking management.
+- Personalized booking history.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Add Tutor
+- Authenticated users can add new tutor profiles.
+- Submit tutor information, pricing, images, and descriptions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### My Tutors
+- Shows all tutors created by the logged-in user.
+- Manage personal tutor listings.
+- Update or delete tutor information.
 
-## Deploy on Vercel
+### Authentication
+- Secure user authentication using JWT.
+- User session management.
+- Protected routes for authorized users.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Responsive Design
+- Fully responsive across mobile, tablet, and desktop devices.
+- Modern and clean user interface.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Technology Stack
+
+### Frontend
+- HTML5
+- JavaScript (ES6+)
+- React.js
+- Next.js
+- Tailwind CSS
+- Component UI Library
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB
+
+### Authentication
+- Firebase & JWT
+
+---
+
+## Main Objectives
+
+- Help students easily find and reserve tutoring sessions.
+- Provide a simple tutor management system for educators.
+- Create a seamless booking experience with modern web technologies.
